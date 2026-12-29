@@ -1,8 +1,8 @@
-# 🍽️ Sabor da Casa: site de pedidos
+<img width="905" height="817" alt="image" src="https://github.com/user-attachments/assets/bf432a3f-9f16-4601-8c3b-878e3da6f8e3" /># 🍽️ Sabor da Casa: site de pedidos
 
 Aplicação web de pedidos para um restaurante, feita como projeto de portfólio.
 
-**Demonstração:** COLE_AQUI_O_LINK_DO_SITE
+**Demonstração:** [LINK_DO_SITE] (https://site-restaurante-ki6p.onrender.com/)
 
 > É uma demonstração: use dados fictícios. A versão gratuita pode demorar cerca de um minuto para abrir.
 
@@ -25,7 +25,7 @@ Python, Flask, HTML, CSS e JavaScript.
     $env:ADMIN_SENHA="escolha-uma-senha"
     .\.venv\Scripts\python.exe app.py
 
-Loja em http://localhost:3000 e painel em http://localhost:3000/admin.html.
+Loja em (https://site-restaurante-ki6p.onrender.com/) e painel em (https://site-restaurante-ki6p.onrender.com/admin.html).
 
 ## Limitações
 
