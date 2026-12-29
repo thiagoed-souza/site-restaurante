@@ -60,10 +60,12 @@ async function enviar(url, dados) {
     headers: { "Content-Type": "application/json", "x-token": usuario?.token || "" },
     body: JSON.stringify(dados),
   });
-  const resposta = await r.json();
+  const texto = await r.text();
+  let resposta = {};
+  try { resposta = JSON.parse(texto); } catch {}
   if (!r.ok) {
     if (r.status === 401 && url === "/api/pedidos") { sair(); $("checkout").close(); $("janela").showModal(); }
-    throw new Error(resposta.erro);
+    throw new Error(resposta.erro || texto || `Erro HTTP ${r.status}`);
   }
   return resposta;
 }
