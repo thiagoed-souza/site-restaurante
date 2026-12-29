@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Painel de pedidos</h1>
+  <form id="login"><label for="senha">Senha</label><input type="password" id="senha" required><button>Entrar</button></form>
+  <output id="aviso" style="display:block"></output>
+  <div id="lista"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.codePointAt(0)};`);
+    const STATUS = ["novo", "preparando", "saiu para entrega", "entregue", "cancelado"];
+    let senha = "", timer;
+    const api = async (url, opcoes = {}) => {
+      const r = await fetch(url, { ...opcoes, headers: { "x-senha": senha, "Content-Type": "application/json" } });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro);
+      return d;
+    };
+        const opcao = (s, atual) => `<option ${s === atual ? "selected" : ""}>${s}</option>`;
+
+    function cartao(p) {
+      const itens = p.itens.map((i) => `${i.qtd}x ${esc(i.nome)}`).join(", ");
+      const opcoes = STATUS.map((s) => opcao(s, p.status)).join("");
+      const total = p.total.toFixed(2).replace(".", ",");
+      return `<div class="card">
+        <b>${esc(p.nome)}</b> (${esc(p.telefone)})<br>${esc(p.endereco)}<br>
+        ${itens}<br>R$ ${total}, ${esc(p.pagamento)}<br>
+        <select data-id="${esc(p.id)}">${opcoes}</select></div>`;
+    }
+
+    async function carregar() {
+      try {
+        const pedidos = await api("/api/admin/pedidos");
+        $("aviso").textContent = pedidos.length ? "" : "Nenhum pedido ainda.";
+        $("lista").innerHTML = pedidos.map(cartao).join("");
+      } catch (error_) { $("aviso").textContent = error_.message; }
+    }
+    $("login").onsubmit = (e) => {
+      e.preventDefault();
+      senha = $("senha").value;
+      clearInterval(timer);
+      timer = setInterval(carregar, 10000);
+      carregar();
+    };
+    $("lista").onchange = async (e) => {
+      try {
+        await api(`/api/admin/pedidos/${e.target.dataset.id}`, { method: "PATCH", body: JSON.stringify({ status: e.target.value }) });
+      } catch (error_) { $("aviso").textContent = error_.message; }
+    };
+  </script>
+</body>
+</html>

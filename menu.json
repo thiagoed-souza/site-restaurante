@@ -1,0 +1,38 @@
+{
+  "nome": "Sabor da Casa",
+  "taxaEntrega": 6,
+  "itens": [
+    {
+      "id": "frango",
+      "nome": "Prato feito de frango",
+      "descricao": "Arroz, feijão, salada e farofa",
+      "preco": 24,
+      "categoria": "Pratos",
+      "emoji": "🍗"
+    },
+    {
+      "id": "carne",
+      "nome": "Carne de sol",
+      "descricao": "Com macaxeira e manteiga da terra",
+      "preco": 39,
+      "categoria": "Pratos",
+      "emoji": "🥩"
+    },
+    {
+      "id": "feijoada",
+      "nome": "Feijoada",
+      "descricao": "Porção individual completa",
+      "preco": 36,
+      "categoria": "Pratos",
+      "emoji": "🍲"
+    },
+    {
+      "id": "suco",
+      "nome": "Suco natural",
+      "descricao": "500 ml",
+      "preco": 9,
+      "categoria": "Bebidas",
+      "emoji": "🧃"
+    }
+  ]
+}

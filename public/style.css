@@ -1,0 +1,47 @@
+:root { --bg:#faf7f2; --card:#fff; --tx:#231c18; --mut:#6f625a; --brand:#b83218; --line:#eadfd5; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17110e; --card:#231b17; --tx:#f5ece6; --mut:#bcaca2; --brand:#d8492c; --line:#3b2e27; } }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--tx); max-width: 720px; margin: auto; padding: 16px; }
+h1, h2 { line-height: 1.2; margin: 8px 0; }
+input, select, button, textarea { font: inherit; padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+input, select, textarea { width: 100%; margin-bottom: 10px; background: var(--card); color: var(--tx); }
+button { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+:focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 10px 0; }
+.loja { max-width: 1140px; padding-bottom: 96px; }
+header { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+header h1 { color: var(--brand); font-size: clamp(1.4rem, 5vw, 2rem); }
+header button { padding: 8px 14px; }
+.capa { min-height: clamp(150px, 28vw, 280px); border-radius: 22px; margin-bottom: 14px; padding: 24px; display: flex; align-items: flex-end; color: #fff; font-size: clamp(1.5rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.15;
+  background: linear-gradient(transparent, rgb(0 0 0 / .75)), url(fotos/capa.jpg) center / cover, #8f2a17; }
+nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
+nav button { white-space: nowrap; border-radius: 99px; padding: 8px 18px; }
+nav button[aria-pressed="false"] { background: var(--card); border-color: var(--line); color: var(--tx); }
+.colunas { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+aside.card { position: sticky; top: 76px; margin: 0; max-height: calc(100vh - 92px); overflow-y: auto; }
+#menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+#menu .card { margin: 0; padding: 0 0 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; }
+#menu .card:hover { transform: translateY(-3px); }
+#menu .card > b, #menu .card > p, #menu .card > span { margin: 6px 14px 0; }
+#menu .card p { color: var(--mut); flex: 1; }
+.foto { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 56px; background: var(--line); }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.qtd { white-space: nowrap; align-self: flex-end; }
+.qtd button { min-width: 40px; padding: 6px 12px; margin: 0 6px; border-radius: 99px; }
+#continuar { width: 100%; }
+#barra { display: none; }
+dialog { background: var(--card); color: var(--tx); border: 1px solid var(--line); border-radius: 20px; width: min(420px, 94vw); max-height: 92vh; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog img { display: block; margin: 0 auto 8px; max-width: 100%; }
+fieldset { border: 0; padding: 0; margin: 0; }
+label { display: block; margin: 8px 0; }
+input[type="radio"] { width: auto; margin: 0 6px 0 0; }
+.cartao { background: #231c18; color: #fff; border-radius: 14px; padding: 16px; }
+#fim { text-align: center; }
+@media (max-width: 800px) {
+  .colunas { grid-template-columns: minmax(0, 1fr); }
+  aside.card { position: static; max-height: none; }
+  #menu { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  #barra:not([hidden]) { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 3; }
+}
