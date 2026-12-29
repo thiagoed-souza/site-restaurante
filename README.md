@@ -1,4 +1,4 @@
-<img width="905" height="817" alt="image" src="https://github.com/user-attachments/assets/bf432a3f-9f16-4601-8c3b-878e3da6f8e3" /># 🍽️ Sabor da Casa: site de pedidos
+# 🍽️ Sabor da Casa: site de pedidos
 
 Aplicação web de pedidos para um restaurante, feita como projeto de portfólio.
 
