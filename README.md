@@ -2,7 +2,7 @@
 
 Aplicação web de pedidos para um restaurante, feita como projeto de portfólio.
 
-**Demonstração:** [LINK_DO_SITE] (https://site-restaurante-ki6p.onrender.com/)
+**Demonstração:** [LINK_DO_SITE] (https://sabor-de-casa-c0m4.onrender.com/)
 
 > É uma demonstração: use dados fictícios. A versão gratuita pode demorar cerca de um minuto para abrir.
 
@@ -25,7 +25,7 @@ Python, Flask, HTML, CSS e JavaScript.
     $env:ADMIN_SENHA="escolha-uma-senha"
     .\.venv\Scripts\python.exe app.py
 
-Loja em (https://site-restaurante-ki6p.onrender.com/) e painel em (https://site-restaurante-ki6p.onrender.com/admin.html).
+Loja em (https://sabor-de-casa-c0m4.onrender.com/)) e painel em (https://sabor-de-casa-c0m4.onrender.com/admin.html).
 
 ## Limitações
 
