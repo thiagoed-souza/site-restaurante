@@ -3,44 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faça seu pedido</title>
+  <title>Sabor da Casa</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="loja">
-  <header><h1 id="nome">Carregando…</h1><span><button id="meus">Meus pedidos</button> <button id="conta">Entrar</button></span></header>
-  <div class="capa">Comida de verdade, direto na sua porta</div>
-  <p><b>Site de demonstração:</b> use dados fictícios. Nenhum pedido é entregue nem cobrado. Não reutilize uma senha sua.</p>
-  <input id="busca" placeholder="Buscar no cardápio" aria-label="Buscar">
-  <nav id="categorias"></nav>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="marca">
+        <h1 id="nome">Sabor da Casa</h1>
+        <span class="status-loja"><i class="dot"></i> Aberto • 35–45 min</span>
+      </div>
+      <div class="acoes">
+        <button type="button" class="ghost" id="meus">Meus pedidos</button>
+        <button type="button" id="conta">Entrar</button>
+      </div>
+    </div>
+    <div class="busca-wrap">
+      <input id="busca" placeholder="Buscar prato ou bebida..." aria-label="Buscar no cardápio">
+    </div>
+    <nav id="categorias" aria-label="Categorias"></nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-texto">
+      <span class="pill">Entrega rápida</span>
+      <h2>Comida de verdade, direto na sua porta</h2>
+      <p>Toque em um item para adicionar observações para a cozinha.</p>
+    </div>
+  </section>
+
   <div class="colunas">
-    <main id="menu"></main>
-    <aside class="card">
-      <h2>Seu carrinho</h2>
+    <main id="menu" aria-live="polite"></main>
+    <aside class="sacola card">
+      <div class="sacola-topo">
+        <h2>Sua sacola</h2>
+        <div class="frete-box">
+          <p id="frete-texto"></p>
+          <div class="frete-trilha"><div id="frete-barra"></div></div>
+        </div>
+      </div>
       <div id="carrinho"></div>
-      <button id="continuar">Continuar para entrega</button>
+      <button type="button" id="continuar">Continuar para entrega</button>
       <p id="aviso" role="status"></p>
     </aside>
   </div>
-  <button id="barra" hidden></button>
+
+  <button type="button" id="barra" hidden></button>
+
+  <!-- Modal de customização / observação do item -->
+  <dialog id="item-modal">
+    <form method="dialog" id="item-form">
+      <h2 id="item-titulo"></h2>
+      <p id="item-desc" class="mut"></p>
+      <label for="item-obs">Observações para a cozinha (opcional)</label>
+      <textarea id="item-obs" rows="3" maxlength="140" placeholder="Ex.: sem cebola, pouco sal, talheres descartáveis..."></textarea>
+      <div class="modal-acoes">
+        <button type="button" class="ghost" id="item-cancelar">Cancelar</button>
+        <button type="submit" id="item-salvar">Salvar na sacola</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Login / Cadastro -->
   <dialog id="janela">
     <form id="acesso">
       <h2 id="titulo">Entrar</h2>
-      <div id="extra" hidden><input name="nome" placeholder="Nome"><input name="telefone" type="tel" placeholder="Telefone / WhatsApp"></div>
+      <div id="extra" hidden>
+        <input name="nome" placeholder="Nome completo">
+        <input name="telefone" type="tel" placeholder="Telefone / WhatsApp">
+      </div>
       <input name="email" type="email" placeholder="E-mail" required>
+      <input name="codigo" id="codigo" placeholder="Código de vendedor (opcional)">
       <input name="senha" type="password" placeholder="Senha (mínimo 8 caracteres)" minlength="8" required>
       <p id="erro" role="alert"></p>
-      <button>Continuar</button>
-      <button type="button" id="trocar">Criar conta</button>
-      <button type="button" id="fechar">Fechar</button>
+      <button type="submit">Continuar</button>
+      <button type="button" class="ghost" id="trocar">Criar conta</button>
+      <button type="button" class="ghost" id="fechar">Fechar</button>
     </form>
   </dialog>
-  <dialog id="pagamento"><div id="tela"></div><button id="ok">Fechar</button></dialog>
+
+  <!-- Meus pedidos -->
+  <dialog id="pagamento">
+    <div id="tela"></div>
+    <button type="button" class="ghost" id="ok">Fechar</button>
+  </dialog>
+
+  <!-- Checkout -->
   <dialog id="checkout">
     <form id="pedido">
-      <p id="passo"></p>
+      <p id="passo" class="pill"></p>
       <fieldset id="entrega">
         <h2>Onde entregar?</h2>
-        <input name="cep" placeholder="CEP (preenche a rua)" inputmode="numeric" maxlength="9">
+        <input name="cep" placeholder="CEP (preenche rua e bairro)" inputmode="numeric" maxlength="9">
         <input name="rua" placeholder="Rua" maxlength="80" required>
         <input name="numero" placeholder="Número" maxlength="10" required>
         <input name="bairro" placeholder="Bairro" maxlength="50" required>
@@ -50,21 +104,22 @@
       <fieldset id="pagar" hidden disabled>
         <h2>Como quer pagar?</h2>
         <label><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+        <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
         <label><input type="radio" name="pagamento" value="Cartão de crédito"> Cartão de crédito</label>
         <label><input type="radio" name="pagamento" value="Cartão de débito"> Cartão de débito</label>
-        <div id="cartao" class="cartao" hidden>
-          <b>Cartão de teste (simulação)</b><br>4111 1111 1111 1111<br>Validade 12/30, CVV 123
-          <p>Nenhum valor é cobrado. Não use dados de um cartão real.</p>
-        </div>
+        <p id="cartao" class="mut" hidden>Pagamento na maquininha na entrega.</p>
+        <input id="troco" name="troco" type="number" step="0.01" placeholder="Troco para quanto? (opcional)" hidden>
         <p id="total"></p>
-        <button id="finalizar">Finalizar pedido</button>
-        <button type="button" id="voltar">Voltar</button>
+        <button type="submit" id="finalizar">Finalizar pedido</button>
+        <button type="button" class="ghost" id="voltar">Voltar</button>
       </fieldset>
       <p id="falha" role="alert"></p>
     </form>
     <div id="fim" hidden></div>
-    <button id="sairCheckout">Fechar</button>
+    <button type="button" class="ghost" id="sairCheckout">Fechar</button>
   </dialog>
+
+  <footer>Sabor da Casa • <a href="vendedor.html">Área do vendedor</a></footer>
   <script src="app.js"></script>
 </body>
 </html>

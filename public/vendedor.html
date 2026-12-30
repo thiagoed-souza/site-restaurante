@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do vendedor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Área do vendedor</h1><a href="/">Ver loja</a></header>
+  <form id="login">
+    <input name="email" type="email" placeholder="E-mail do vendedor" aria-label="E-mail" required>
+    <input name="senha" type="password" placeholder="Senha" aria-label="Senha" required>
+    <button>Entrar</button>
+  </form>
+  <p id="aviso" role="status"></p>
+  <section id="painel" hidden>
+    <h2>Pedidos</h2><div id="pedidos"></div>
+    <h2>Cardápio</h2><div id="pratos"></div>
+    <form id="novo" class="card">
+      <b>Novo prato</b>
+      <input name="nome" placeholder="Nome" aria-label="Nome" required>
+      <input name="descricao" placeholder="Descrição" aria-label="Descrição">
+      <input name="categoria" placeholder="Categoria" aria-label="Categoria">
+      <input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço" aria-label="Preço" required>
+      <button>Adicionar</button>
+    </form>
+  </section>
+  <script src="vendedor.js"></script>
+</body>
+</html>
